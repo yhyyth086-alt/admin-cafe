@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SADIM Café & Sweets | الإدارة</title>
+<style>
+:root{
+  --bg:#faf6f0;
+  --card:#ffffff;
+  --ink:#24140b;
+  --muted:#7a6b60;
+  --brown:#462816;
+  --brown-dark:#2b170c;
+  --gold:#c89654;
+  --line:#e8ddd0;
+  --green:#0d7a4f;
+  --blue:#0369a1;
+  --red:#b91c1c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:44px}
+
+.top-header{
+  background:linear-gradient(145deg,#2b170c,#462816);
+  color:#fff;
+  padding:16px;
+  border-bottom:3px solid var(--gold);
+}
+.header-inner{
+  max-width:1040px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand-side{text-align:right}
+.brand-side h1{margin:0;font-size:20px;font-weight:900;color:#fff}
+.live-status{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:6px;
+  font-size:12px;
+  font-weight:700;
+  color:#d9f99d;
+}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#4ade80;display:inline-block}
+.sound-btn{
+  border:0;
+  background:#fff8eb;
+  color:var(--brown-dark);
+  border-radius:14px;
+  padding:10px 14px;
+  font-weight:900;
+  font-size:13px;
+  cursor:pointer;
+  font-family:inherit;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  box-shadow:0 4px 12px rgba(0,0,0,.18);
+  flex-shrink:0;
+}
+
+.nav-grid{
+  max-width:1040px;
+  margin:14px auto 0;
+  padding:0 12px;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+}
+@media (max-width:720px){
+  .nav-grid{grid-template-columns:repeat(3,1fr)}
+}
+.nav-tile{
+  border:1.5px solid #e2d4c3;
+  background:#fff;
+  color:var(--brown-dark);
+  border-radius:16px;
+  padding:12px 8px;
+  font-weight:900;
+  font-size:12.5px;
+  cursor:pointer;
+  font-family:inherit;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  text-align:center;
+  box-shadow:0 3px 10px rgba(36,20,11,.04);
+}
+.nav-tile.active{
+  background:var(--brown);
+  color:#fff;
+  border-color:var(--brown);
+}
+.tile-badge{
+  background:var(--gold);
+  color:#fff;
+  font-size:11px;
+  font-weight:900;
+  padding:2px 8px;
+  border-radius:999px;
+  min-width:22px;
+}
+.nav-tile.active .tile-badge{
+  background:#fff;
+  color:var(--brown-dark);
+}
+
+main{max-width:1040px;margin:16px auto 0;padding:0 12px}
+.panel-box{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:18px;
+  box-shadow:0 6px 18px rgba(36,20,11,.04);
+}
+.panel-title-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+  flex-wrap:wrap;
+}
+.panel-title-row h2{margin:0;font-size:20px;font-weight:900;color:var(--ink)}
+
+.refresh-btn{
+  border:1px solid var(--line);
+  background:#f4eee6;
+  color:var(--ink);
+  border-radius:12px;
+  padding:9px 14px;
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.empty-state{
+  text-align:center;
+  color:var(--muted);
+  padding:24px 12px;
+  font-size:14px;
+  font-weight:700;
+}
+
+/* ملخص المبيعات والأرباح */
+.stats-stack{display:grid;gap:14px}
+.stat-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 3px 10px rgba(36,20,11,.03);
+}
+.stat-card .lbl{font-size:14px;color:var(--muted);font-weight:800;margin-bottom:8px}
+.stat-card .val{font-size:24px;font-weight:900;color:var(--ink);text-align:left}
+
+/* المصاريف اليومية */
+.expense-form{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+  margin-bottom:14px;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px 14px;
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  font:inherit;
+  background:#fff;
+  margin-bottom:10px;
+}
+.btn-brown{
+  border:0;
+  background:var(--brown);
+  color:#fff;
+  border-radius:14px;
+  padding:12px 18px;
+  font-weight:900;
+  font-size:14px;
+  cursor:pointer;
+  font-family:inherit;
+}
+.expense-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#fcfaf7;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px 14px;
+  margin-bottom:8px;
+  font-weight:700;
+}
+
+/* الطلبات */
+.orders-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.order-card{
+  border:1px solid var(--line);
+  background:#fcfaf7;
+  border-radius:16px;
+  padding:14px;
+}
+.order-card h4{margin:0 0 6px;font-size:15px}
+.order-meta{font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.6}
+.order-items{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+
+/* المنيو والمخزون */
+.prod-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;background:#fcfaf7;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:12px}
+.prod-card{border:1px solid var(--line);background:#fcfaf7;border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:8px}
+.btn-save{border:0;background:var(--blue);color:#fff;padding:8px 12px;border-radius:10px;font-weight:800;cursor:pointer;font-family:inherit;font-size:12px}
+.btn-del{border:0;background:#fee2e2;color:var(--red);padding:8px 12px;border-radius:10px;font-weight:800;cursor:pointer;font-family:inherit;font-size:12px}
+
+/* الرسائل الكاملة للزبائن */
+.conv-list{display:grid;gap:14px}
+.conv-card{border:1.5px solid var(--line);background:#fcfaf7;border-radius:18px;padding:15px}
+.conv-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.sender-info{font-size:13px;font-weight:900;color:var(--brown-dark);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800}
+.tag.dine{background:#fef3c7;color:#92400e}
+.tag.takeaway{background:#e0f2fe;color:#075985}
+.tag.replied{background:#dcfce7;color:#166534}
+.tag.waiting{background:#fee2e2;color:#991b1b}
+.tag.info{background:#ede9fe;color:#5b21b6}
+.full-messages-box{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.single-msg-item{border:1px solid #efe6da;background:#faf7f3;border-radius:12px;padding:10px 12px}
+.single-msg-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-bottom:5px}
+.single-msg-text{font-size:14px;font-weight:700;color:var(--ink);line-height:1.55}
+.single-msg-reply{margin-top:8px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700}
+.reply-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.reply-row input{flex:1;min-width:180px;margin-bottom:0;padding:9px 12px}
+.btn-reply{border:0;background:var(--green);color:#fff;padding:9px 15px;border-radius:11px;font-weight:800;cursor:pointer;font-family:inherit;font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-inner">
+    <div class="brand-side">
+      <h1>☕ SADIM Café & Sweets — الإدارة</h1>
+      <div class="live-status">
+        <span class="live-dot"></span>
+        <span>متصل مباشر (يستقبل الطلبات والرسائل)</span>
+      </div>
+    </div>
+    <button type="button" class="sound-btn" onclick="playAlertSound()">
+      <span>🔔 اختبار</span>
+      <span>الصوت</span>
+    </button>
+  </div>
+</header>
+
+<nav class="nav-grid">
+  <button type="button" class="nav-tile active" id="tileOrders" onclick="switchTab('orders')">
+    <span>🔔 الطلبات المباشرة</span>
+    <span class="tile-badge" id="ordersBadge">0</span>
+  </button>
+  <button type="button" class="nav-tile" id="tileStats" onclick="switchTab('stats')">
+    <span>📊 الإحصائيات والأرباح</span>
+  </button>
+  <button type="button" class="nav-tile" id="tileMenu" onclick="switchTab('menu')">
+    <span>☕ المنيو والمخزون</span>
+  </button>
+  <button type="button" class="nav-tile" id="tileExpenses" onclick="switchTab('expenses')">
+    <span>💸 المصاريف</span>
+  </button>
+  <button type="button" class="nav-tile" id="tileMsgs" onclick="switchTab('msgs')">
+    <span>💬 الرسائل الكاملة</span>
+    <span class="tile-badge" id="msgsBadge">0</span>
+  </button>
+</nav>
+
+<main>
+  <!-- 1. الطلبات المباشرة -->
+  <section class="panel-box" id="secOrders">
+    <div class="panel-title-row">
+      <h2>الطلبات الواردة من الطاولات والسفري</h2>
+      <button type="button" class="refresh-btn" onclick="loadOrders()">🔄 تحديث الآن</button>
+    </div>
+    <div id="ordersList" class="orders-grid">
+      <div class="empty-state">لا توجد طلبات حالياً... بانتظار طلبات الزبائن ☕</div>
+    </div>
+  </section>
+
+  <!-- 2. الإحصائيات والأرباح -->
+  <section class="panel-box" id="secStats" style="display:none">
+    <div class="panel-title-row">
+      <h2>ملخص المبيعات والأرباح</h2>
+      <button type="button" class="refresh-btn" onclick="loadStats()">🔄 تحديث الآن</button>
+    </div>
+    <div class="stats-stack">
+      <div class="stat-card">
+        <div class="lbl">إجمالي المبيعات</div>
+        <div class="val" id="statSales">0 د.ع</div>
+      </div>
+      <div class="stat-card">
+        <div class="lbl">تكلفة المواد</div>
+        <div class="val" id="statCost">0 د.ع</div>
+      </div>
+      <div class="stat-card">
+        <div class="lbl">المصاريف</div>
+        <div class="val" id="statExpenses">0 د.ع</div>
+      </div>
+      <div class="stat-card">
+        <div class="lbl">صافي الربح</div>
+        <div class="val" id="statProfit">0 د.ع</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. المنيو والمخزون -->
+  <section class="panel-box" id="secMenu" style="display:none">
+    <div class="panel-title-row">
+      <h2>المنيو والمخزون والتعديلات</h2>
+      <button type="button" class="refresh-btn" onclick="loadProducts()">🔄 تحديث الآن</button>
+    </div>
+
+    <div class="prod-form-grid">
+      <div>
+        <label style="font-size:12px;font-weight:800;color:var(--muted)">اسم الصنف *</label>
+        <input id="newProdName" type="text" placeholder="مثلاً: موكا بارد">
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:800;color:var(--muted)">القسم *</label>
+        <input id="newProdCat" type="text" placeholder="مثلاً: القهوة الباردة">
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:800;color:var(--muted)">النوع *</label>
+        <select id="newProdTemp">
+          <option value="cold">🧊 بارد</option>
+          <option value="hot">🔥 حار</option>
+          <option value="cake">🍰 كيك وحلويات</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:800;color:var(--muted)">السعر (د.ع) *</label>
+        <input id="newProdPrice" type="number" min="0" placeholder="مثلاً: 4000">
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:800;color:var(--muted)">الكمية / المخزون</label>
+        <input id="newProdStock" type="number" min="0" placeholder="الكمية / المخزون" value="50">
+      </div>
+      <div>
+        <label style="font-size:12px;font-weight:800;color:var(--muted)">رابط صورة أو رفع صورة</label>
+        <input id="newProdImg" type="text" placeholder="https://... رابط الصورة">
+        <input id="newProdImgFile" type="file" accept="image/*" style="padding:6px;font-size:12px" onchange="handleImageFile(this, 'newProdImg', 'newProdPreview')">
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center">
+        <img id="newProdPreview" src="" alt="معاينة الصورة" style="width:68px;height:68px;border-radius:12px;object-fit:cover;border:1px solid var(--line);display:none;background:#fff">
+      </div>
+      <div style="grid-column:1/-1;text-align:left">
+        <button type="button" class="btn-brown" onclick="addProduct()">+ إضافة صنف</button>
+      </div>
+    </div>
+
+    <div id="productsList" class="prod-grid"></div>
+  </section>
+
+  <!-- 4. المصاريف اليومية -->
+  <section class="panel-box" id="secExpenses" style="display:none">
+    <div class="panel-title-row">
+      <h2>المصاريف اليومية</h2>
+    </div>
+    <div class="expense-form">
+      <input id="expReason" type="text" placeholder="سبب المصروف (مثلاً: حليب، بن، ثلج)">
+      <input id="expAmount" type="number" min="0" placeholder="المبلغ (د.ع)">
+      <div style="text-align:left">
+        <button type="button" class="btn-brown" onclick="addExpense()">+ تسجيل المصروف</button>
+      </div>
+    </div>
+    <div id="expensesList">
+      <div class="empty-state">لا توجد مصاريف مسجلة</div>
+    </div>
+  </section>
+
+  <!-- 5. الرسائل الكاملة للزبائن -->
+  <section class="panel-box" id="secMsgs" style="display:none">
+    <div class="panel-title-row">
+      <h2>الرسائل الكاملة للزبائن</h2>
+      <button type="button" class="refresh-btn" onclick="loadMessages()">🔄 تحديث الآن</button>
+    </div>
+    <div id="messagesList" class="conv-list">
+      <div class="empty-state">لا توجد رسائل حالياً...</div>
+    </div>
+  </section>
+</main>
+
+<script>
+const FIREBASE_URL = "https://sadim-cafe-default-rtdb.asia-southeast1.firebasedatabase.app";
+let productsCache = [];
+let expensesCache = [];
+let ordersCache = [];
+
+function money(n){ return Number(n || 0).toLocaleString("ar-IQ") + " د.ع"; }
+
+function playAlertSound(){
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(740, ctx.currentTime);
+    osc.frequency.setValueAtTime(980, ctx.currentTime + 0.12);
+    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.36);
+  } catch(e){}
+}
+
+function switchTab(tab){
+  const map = {
+    orders: ["tileOrders", "secOrders"],
+    stats: ["tileStats", "secStats"],
+    menu: ["tileMenu", "secMenu"],
+    expenses: ["tileExpenses", "secExpenses"],
+    msgs: ["tileMsgs", "secMsgs"]
+  };
+  Object.keys(map).forEach(k => {
+    document.getElementById(map[k][0]).classList.toggle("active", k === tab);
+    document.getElementById(map[k][1]).style.display = k === tab ? "block" : "none";
+  });
+
+  if(tab === "orders") loadOrders();
+  if(tab === "stats") loadStats();
+  if(tab === "menu") loadProducts();
+  if(tab === "expenses") loadExpenses();
+  if(tab === "msgs") loadMessages();
+}
+
+async function loadOrders(){
+  const box = document.getElementById("ordersList");
+  const badge = document.getElementById("ordersBadge");
+  try {
+    const res = await fetch(`${FIREBASE_URL}/orders.json`);
+    const data = await res.json();
+    ordersCache = data && typeof data === "object"
+      ? Object.values(data).filter(o => o && o.id).sort((a,b) => Number(b.id) - Number(a.id))
+      : [];
+
+    badge.textContent = String(ordersCache.length);
+    if(!ordersCache.length){
+      box.innerHTML = "<div class='empty-state' style='grid-column:1/-1'>لا توجد طلبات حالياً... بانتظار طلبات الزبائن ☕</div>";
+      return;
+    }
+
+    const statuses = ["جديد", "قيد التجهيز", "جاهز", "مكتمل"];
+    box.innerHTML = ordersCache.map(o => {
+      const isTakeaway = o.orderType === "سفري" || o.table === "سفري";
+      const whereTxt = isTakeaway
+        ? `🥡 سفري • هاتف: ${o.phone || "-"} • عنوان: ${o.location || "-"}`
+        : `🪑 صالة • طاولة رقم: ${o.table || "-"}`;
+      const itemsHtml = Array.isArray(o.items)
+        ? o.items.map(it => `<div>• ${it.name} × ${it.q} (${money((it.price||0)*(it.q||1))})</div>`).join("")
+        : "";
+      return `
+        <div class="order-card">
+          <h4>طلب #${String(o.id).slice(-4)} — ${money(o.total)}</h4>
+          <div class="order-meta">
+            <div>${whereTxt}</div>
+            ${o.notes ? `<div>📝 ${o.notes}</div>` : ""}
+          </div>
+          <div class="order-items">${itemsHtml}</div>
+          <select style="margin-bottom:8px" onchange="updateOrderStatus('${o.id}', this.value)">
+            ${statuses.map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
+          </select>
+          <input id="onote_${o.id}" style="margin-bottom:8px;padding:8px 10px;font-size:12px" placeholder="تعديل ملاحظات الطلب..." value="${String(o.notes || "").replace(/"/g, '&quot;')}">
+          <div style="display:flex;gap:8px;justify-content:space-between">
+            <button type="button" class="btn-save" onclick="saveOrderEdit('${o.id}')">💾 حفظ تعديل الطلب</button>
+            <button type="button" class="btn-del" onclick="deleteOrder('${o.id}')">🗑️ حذف</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  } catch(e){}
+}
+
+
+async function saveOrderEdit(orderId){
+  const notesVal = (document.getElementById("onote_" + orderId)?.value || "").trim();
+  try {
+    await fetch(`${FIREBASE_URL}/orders/${orderId}.json`, {
+      method: "PATCH",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ notes: notesVal })
+    });
+    loadOrders();
+    alert("✅ تم حفظ تعديل الطلب");
+  } catch(e){}
+}
+
+async function deleteOrder(orderId){
+  if(!confirm("حذف هذا الطلب؟")) return;
+  try {
+    await fetch(`${FIREBASE_URL}/orders/${orderId}.json`, { method: "DELETE" });
+    loadOrders();
+  } catch(e){}
+}
+
+async function updateOrderStatus(orderId, status){
+  try {
+    await fetch(`${FIREBASE_URL}/orders/${orderId}.json`, {
+      method: "PATCH",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ status })
+    });
+  } catch(e){}
+}
+
+async function loadStats(){
+  await Promise.all([loadOrders(), loadExpenses()]);
+  const sales = ordersCache.reduce((s, o) => s + Number(o.total || 0), 0);
+  const cost = ordersCache.reduce((s, o) => s + Number(o.cost || 0), 0);
+  const exp = expensesCache.reduce((s, e) => s + Number(e.amount || 0), 0);
+  const profit = sales - cost - exp;
+
+  document.getElementById("statSales").textContent = money(sales);
+  document.getElementById("statCost").textContent = money(cost);
+  document.getElementById("statExpenses").textContent = money(exp);
+  document.getElementById("statProfit").textContent = money(profit);
+}
+
+async function loadExpenses(){
+  const box = document.getElementById("expensesList");
+  try {
+    const res = await fetch(`${FIREBASE_URL}/expenses.json`);
+    const data = await res.json();
+    expensesCache = data && typeof data === "object"
+      ? Object.values(data).filter(e => e && e.reason)
+      : [];
+
+    if(!expensesCache.length){
+      box.innerHTML = "<div class='empty-state'>لا توجد مصاريف مسجلة</div>";
+      return;
+    }
+    box.innerHTML = expensesCache.slice().reverse().map(e => `
+      <div class="expense-item">
+        <span>${e.reason}</span>
+        <strong>${money(e.amount)}</strong>
+      </div>
+    `).join("");
+  } catch(e){}
+}
+
+async function addExpense(){
+  const reason = document.getElementById("expReason").value.trim();
+  const amount = Number(document.getElementById("expAmount").value || 0);
+  if(!reason || !amount) return alert("أدخل سبب المصروف والمبلغ");
+  const id = "exp_" + Date.now();
+  try {
+    await fetch(`${FIREBASE_URL}/expenses/${id}.json`, {
+      method: "PUT",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ id, reason, amount, date: new Date().toISOString() })
+    });
+    document.getElementById("expReason").value = "";
+    document.getElementById("expAmount").value = "";
+    loadExpenses();
+  } catch(e){}
+}
+
+async function loadProducts(){
+  const box = document.getElementById("productsList");
+  try {
+    const res = await fetch(`${FIREBASE_URL}/products.json`);
+    const data = await res.json();
+    productsCache = Array.isArray(data) ? data.filter(Boolean) : (data && typeof data === "object" ? Object.values(data).filter(Boolean) : []);
+    if(!productsCache.length){
+      box.innerHTML = "<div class='empty-state' style='grid-column:1/-1'>لا توجد أصناف بعد</div>";
+      return;
+    }
+    box.innerHTML = productsCache.map((p, i) => {
+      const imgUrl = p.img || "";
+      const oldImgUrl = p.previousImg || imgUrl || "";
+      const oldImgHtml = oldImgUrl
+        ? `<div style="text-align:center"><div style="font-size:10px;color:var(--muted);font-weight:700;margin-bottom:2px">الصورة القديمة</div><img src="${String(oldImgUrl).replace(/"/g, '&quot;')}" alt="الصورة القديمة" style="width:54px;height:54px;border-radius:10px;object-fit:cover;border:1px solid var(--line);background:#fff" onerror="this.style.display='none'"></div>`
+        : `<div style="font-size:11px;color:var(--muted)">لا توجد صورة قديمة</div>`;
+      const previewHtml = imgUrl
+        ? `<div style="text-align:center"><div style="font-size:10px;color:var(--green);font-weight:700;margin-bottom:2px">الحالية / الجديدة</div><img id="pimg_prev_${i}" src="${String(imgUrl).replace(/"/g, '&quot;')}" alt="${String(p.name || '').replace(/"/g, '&quot;')}" style="width:54px;height:54px;border-radius:10px;object-fit:cover;border:1px solid var(--line);background:#fff" onerror="this.style.display='none'"></div>`
+        : `<div style="text-align:center"><div style="font-size:10px;color:var(--green);font-weight:700;margin-bottom:2px">الجديدة</div><img id="pimg_prev_${i}" src="" alt="" style="width:54px;height:54px;border-radius:10px;object-fit:cover;border:1px solid var(--line);background:#fff;display:none"></div>`;
+      return `
+      <div class="prod-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;padding:8px;border-radius:12px;border:1px solid var(--line)">
+          <div>
+            <strong>${p.name}</strong>
+            <div style="margin-top:4px;font-size:11px;font-weight:800;color:${(p.stock === undefined ? 50 : Number(p.stock)) > 0 ? 'var(--green)' : 'var(--red)'}">
+              ${(p.stock === undefined ? 50 : Number(p.stock)) > 0 ? `متوفر • عدد القطع: ${p.stock === undefined ? 50 : Number(p.stock)} قطعة` : 'غير متوفر • عدد القطع: 0 قطعة'}
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            ${oldImgHtml}
+            ${previewHtml}
+          </div>
+        </div>
+        <input id="pn_${i}" style="margin-bottom:0" placeholder="اسم الصنف" value="${String(p.name || "").replace(/"/g, '&quot;')}">
+        <input id="pp_${i}" type="number" style="margin-bottom:0" placeholder="السعر" value="${Number(p.price || 0)}">
+        <input id="pc_${i}" style="margin-bottom:0" placeholder="القسم" value="${String(p.category || "").replace(/"/g, '&quot;')}">
+        <div style="display:flex;gap:6px;align-items:center">
+          <input id="ps_${i}" type="number" min="0" style="margin-bottom:0;flex:1" placeholder="عدد القطع / المخزون" value="${p.stock === undefined ? 50 : Number(p.stock)}">
+          <button type="button" class="refresh-btn" style="padding:8px 10px;font-size:11px;white-space:nowrap" onclick="toggleSoldOut(${i})">${(p.stock === undefined ? 50 : Number(p.stock)) > 0 ? 'نفذت الكمية (0)' : 'متوفر (10)'}</button>
+        </div>
+        <input id="pimg_${i}" style="margin-bottom:0" placeholder="رابط صورة الصنف" value="${String(imgUrl).replace(/"/g, '&quot;')}" oninput="const el=document.getElementById('pimg_prev_${i}');if(el){el.src=this.value;el.style.display=this.value?'block':'none';}">
+        <input type="file" accept="image/*" style="padding:5px;font-size:11px;margin-bottom:0" onchange="handleImageFile(this, 'pimg_${i}', 'pimg_prev_${i}')">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between">
+          <button type="button" class="btn-save" onclick="saveProduct(${i})">💾 حفظ التعديلات</button>
+          ${oldImgUrl ? `<button type="button" class="refresh-btn" style="padding:7px 10px;font-size:11px" onclick="restoreOldImg(${i}, '${String(oldImgUrl).replace(/'/g, "\'").replace(/"/g, '&quot;')}')">↩️ استرجاع القديمة</button>` : ""}
+          <button type="button" class="btn-del" onclick="deleteProduct(${i})">🗑️ حذف</button>
+        </div>
+      </div>
+    `;
+    }).join("");
+  } catch(e){}
+}
+
+function handleImageFile(fileInput, targetInputId, previewId){
+  const file = fileInput.files && fileInput.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    const dataUrl = String(ev.target.result || "");
+    const inp = document.getElementById(targetInputId);
+    const prev = document.getElementById(previewId);
+    if(inp) inp.value = dataUrl;
+    if(prev){
+      prev.src = dataUrl;
+      prev.style.display = "block";
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+async function addProduct(){
+  const name = document.getElementById("newProdName").value.trim();
+  const category = document.getElementById("newProdCat").value.trim();
+  const temp = document.getElementById("newProdTemp").value;
+  const price = Number(document.getElementById("newProdPrice").value || 0);
+  const stock = Number(document.getElementById("newProdStock").value || 50);
+  const img = (document.getElementById("newProdImg")?.value || "").trim();
+  if(!name || !category) return alert("أدخل اسم الصنف والقسم");
+
+  const updated = [...productsCache, { name, category, temp, price, stock, img, cost: Math.round(price * 0.35) }];
+  await fetch(`${FIREBASE_URL}/products.json`, {
+    method: "PUT",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(updated)
+  });
+  document.getElementById("newProdName").value = "";
+  document.getElementById("newProdPrice").value = "";
+  if(document.getElementById("newProdImg")) document.getElementById("newProdImg").value = "";
+  if(document.getElementById("newProdPreview")) document.getElementById("newProdPreview").style.display = "none";
+  loadProducts();
+}
+
+
+function restoreOldImg(i, oldUrl){
+  const inp = document.getElementById("pimg_" + i);
+  const prev = document.getElementById("pimg_prev_" + i);
+  if(inp) inp.value = oldUrl;
+  if(prev){
+    prev.src = oldUrl;
+    prev.style.display = oldUrl ? "block" : "none";
+  }
+}
+
+
+async function toggleSoldOut(i){
+  const item = productsCache[i];
+  if(!item) return;
+  const currentStock = item.stock === undefined ? 50 : Number(item.stock);
+  const nextStock = currentStock > 0 ? 0 : 10;
+  productsCache[i] = { ...item, stock: nextStock };
+  await fetch(`${FIREBASE_URL}/products.json`, {
+    method: "PUT",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(productsCache)
+  });
+  loadProducts();
+}
+
+async function saveProduct(i){
+  const item = productsCache[i];
+  if(!item) return;
+  const nextImg = (document.getElementById("pimg_" + i)?.value ?? item.img ?? "").trim();
+  const prevImg = item.previousImg || item.img || "";
+  productsCache[i] = {
+    ...item,
+    name: document.getElementById("pn_" + i).value.trim() || item.name,
+    price: Number(document.getElementById("pp_" + i).value || 0),
+    category: document.getElementById("pc_" + i).value.trim() || item.category,
+    stock: Number(document.getElementById("ps_" + i).value || 0),
+    previousImg: nextImg !== item.img ? (item.img || prevImg) : prevImg,
+    img: nextImg
+  };
+  await fetch(`${FIREBASE_URL}/products.json`, {
+    method: "PUT",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(productsCache)
+  });
+  loadProducts();
+  alert("✅ تم حفظ التعديل");
+}
+
+async function deleteProduct(i){
+  if(!confirm("حذف الصنف؟")) return;
+  const updated = productsCache.filter((_, idx) => idx !== i);
+  await fetch(`${FIREBASE_URL}/products.json`, {
+    method: "PUT",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(updated)
+  });
+  loadProducts();
+}
+
+function formatSenderDetails(m){
+  const isTakeaway = m.orderType === "سفري" || m.table === "سفري";
+  if(isTakeaway){
+    const parts = [];
+    if(m.customerName) parts.push(`الاسم: ${m.customerName}`);
+    if(m.phone) parts.push(`الموبايل: ${m.phone}`);
+    if(m.location) parts.push(`العنوان: ${m.location}`);
+    return { label: "🥡 سفري", cls: "takeaway", text: parts.join(" • ") || (m.sender || "سفري") };
+  }
+  const parts = [];
+  if(m.customerName) parts.push(`الاسم: ${m.customerName}`);
+  if(m.table) parts.push(`طاولة رقم: ${m.table}`);
+  return { label: "🪑 داخل الكوفي", cls: "dine", text: parts.join(" • ") || (m.sender || "داخل الكوفي") };
+}
+
+async function loadMessages(){
+  const box = document.getElementById("messagesList");
+  const badge = document.getElementById("msgsBadge");
+  try {
+    const res = await fetch(`${FIREBASE_URL}/messages.json`);
+    const data = await res.json();
+    const allMsgs = data && typeof data === "object" ? Object.values(data).filter(m => m && m.text) : [];
+    badge.textContent = String(allMsgs.length);
+
+    if(!allMsgs.length){
+      box.innerHTML = "<div class='empty-state'>لا توجد رسائل حالياً...</div>";
+      return;
+    }
+
+    const groupsMap = {};
+    allMsgs.forEach(m => {
+      const key = m.sessionId || m.sender || m.customerName || m.id;
+      if(!groupsMap[key]) groupsMap[key] = { latestDate: m.date || "", meta: m, msgs: [] };
+      groupsMap[key].msgs.push(m);
+      if(m.date && m.date > groupsMap[key].latestDate){
+        groupsMap[key].latestDate = m.date;
+        groupsMap[key].meta = m;
+      }
+    });
+
+    const groups = Object.values(groupsMap).sort((a,b) => String(b.latestDate).localeCompare(String(a.latestDate)));
+    box.innerHTML = groups.map(g => {
+      const sorted = g.msgs.sort((a,b) => String(a.id).localeCompare(String(b.id)));
+      const info = formatSenderDetails(g.meta);
+      const msgsHtml = sorted.map((m, idx) => {
+        const hasReply = Boolean(m.reply && String(m.reply).trim());
+        const t = m.date ? new Date(m.date).toLocaleTimeString("ar-IQ", {hour:"2-digit", minute:"2-digit"}) : "";
+        return `
+          <div class="single-msg-item">
+            <div class="single-msg-top">
+              <span>رسالة #${idx + 1} • ${t}</span>
+              <span class="tag ${hasReply ? "replied" : "waiting"}">${hasReply ? "تم الرد ✓" : "بانتظار الرد"}</span>
+            </div>
+            <div class="single-msg-text">${m.text}</div>
+            ${hasReply ? `<div class="single-msg-reply">رد الإدارة: ${m.reply}</div>` : ""}
+            <div class="reply-row">
+              <input id="rep_${m.id}" type="text" placeholder="اكتب ردك هنا..." value="${hasReply ? String(m.reply).replace(/"/g, '&quot;') : ''}">
+              <button type="button" class="btn-reply" onclick="sendReply('${m.id}')">إرسال الرد</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="conv-card">
+          <div class="conv-header">
+            <div class="sender-info">
+              <span class="tag ${info.cls}">${info.label}</span>
+              <span>${info.text}</span>
+            </div>
+            <span class="tag info">عدد الرسائل: ${sorted.length}</span>
+          </div>
+          <div class="full-messages-box">${msgsHtml}</div>
+        </div>
+      `;
+    }).join("");
+  } catch(e){}
+}
+
+async function sendReply(msgId){
+  const inp = document.getElementById("rep_" + msgId);
+  if(!inp || !inp.value.trim()) return alert("اكتب الرد أولاً");
+  await fetch(`${FIREBASE_URL}/messages/${msgId}.json`, {
+    method: "PATCH",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ reply: inp.value.trim(), confirmed: true })
+  });
+  loadMessages();
+}
+
+loadOrders();
+loadMessages();
+setInterval(() => {
+  loadOrders();
+  loadMessages();
+}, 4000);
+</script>
+</body>
+</html>
